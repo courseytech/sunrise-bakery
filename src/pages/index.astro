@@ -1,0 +1,44 @@
+---
+import { Image } from 'astro:assets';
+import Page from '../layouts/Page.astro';
+import bread from '../img/bread.jpg';
+import croissant from '../img/croissant.jpg';
+import cookies from '../img/cookies.jpg';
+const goods = [
+  { img: bread, name: 'Morning loaf', text: 'Soft inside, dark crust.' },
+  { img: croissant, name: 'Butter croissant', text: 'Folded by hand, baked at six.' },
+  { img: cookies, name: 'Chocolate cookies', text: 'Three to a bag. Rarely enough.' },
+];
+---
+<Page title="Sunrise Bakery">
+  <main>
+    <div class="hero">
+      <div class="wrap">
+        <h1>Bread before the sun is up</h1>
+        <p>We bake through the night, so breakfast is still warm.</p>
+      </div>
+      <div class="sun"></div>
+    </div>
+    <section class="wrap">
+      <h2>Fresh today</h2>
+      <div class="goods">
+        {goods.map((g) => (
+          <article>
+            <Image src={g.img} alt={g.name} width={720} />
+            <h3>{g.name}</h3>
+            <p>{g.text}</p>
+          </article>
+        ))}
+      </div>
+    </section>
+    <section class="hours" id="hours">
+      <div class="wrap">
+        <h2>Opening hours</h2>
+        <dl>
+          <dt>Saturday to Thursday</dt><dd>6:00 to 14:00</dd>
+          <dt>Friday</dt><dd>Closed</dd>
+        </dl>
+      </div>
+    </section>
+  </main>
+</Page>
