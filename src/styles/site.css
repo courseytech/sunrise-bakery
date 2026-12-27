@@ -1,0 +1,26 @@
+:root { --ink: #1B2A4A; --sun: #FFC845; --sky: #DDEBF8; --paper: #FFFFFF; --berry: #C2384A; }
+* { box-sizing: border-box; margin: 0; }
+body { font: 400 1.125rem/1.55 Figtree, sans-serif; color: var(--ink); background: var(--paper); }
+h1, h2, h3 { font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; line-height: 1.02; letter-spacing: -0.025em; text-wrap: balance; }
+a { color: inherit; text-underline-offset: 4px; }
+a:focus-visible { outline: 3px solid var(--berry); outline-offset: 4px; }
+.wrap { width: min(1120px, 100% - 3rem); margin-inline: auto; }
+header { background: var(--sky); }
+nav { display: flex; align-items: center; gap: 1.75rem; padding-block: 1.25rem; }
+nav .name { font: 800 1.35rem 'Bricolage Grotesque', sans-serif; text-decoration: none; margin-right: auto; }
+.hero { position: relative; overflow: hidden; background: var(--sky); padding-block: 4.5rem 11rem; }
+.hero h1 { font-size: clamp(3rem, 8.5vw, 6.5rem); max-width: 10ch; }
+.hero p { max-width: 34ch; margin-top: 1.25rem; font-size: 1.3rem; }
+.sun { position: absolute; right: 6%; bottom: 0; width: min(46vw, 520px); aspect-ratio: 2; border-radius: 999px 999px 0 0; background: var(--sun); }
+section { padding-block: 4.5rem; }
+h2 { font-size: clamp(2rem, 4vw, 3rem); }
+.goods { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1.75rem; margin-top: 2rem; }
+.goods img { width: 100%; height: auto; border-radius: 18px; display: block; }
+.goods h3 { font-size: 1.5rem; margin-top: 1rem; }
+.hours { background: var(--ink); color: #fff; }
+.hours dl { display: grid; grid-template-columns: auto 1fr; gap: .6rem 2.5rem; margin-top: 1.75rem; font-size: 1.35rem; }
+.hours dd { margin: 0; color: var(--sun); font-variant-numeric: tabular-nums; }
+.prices { list-style: none; padding: 0; margin-top: 2rem; max-width: 640px; }
+.prices li { display: flex; justify-content: space-between; padding: 1rem 0; border-bottom: 2px solid var(--sky); font-size: 1.3rem; }
+footer { padding-block: 2rem; }
+@media (max-width: 640px) { .hero { padding-block: 3rem 9rem; } .sun { width: 74vw; } nav { gap: 1.1rem; } }
